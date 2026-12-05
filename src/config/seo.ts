@@ -10,7 +10,7 @@
  *      (https://<owner>.github.io/<repo>/).
  */
 export const SEO = {
-  title: 'Homemade Vegetarian Tiramisu | The Vella of Tiramisu',
+  title: 'Homemade Vegetarian Tiramisu | The Villa of Tiramisu',
   description:
     'Homemade vegetarian tiramisu in India — Classic, Biscoff, Chocolate and Oreo tiramisu from ₹149. Order your homemade dessert on WhatsApp.',
   language: 'en',

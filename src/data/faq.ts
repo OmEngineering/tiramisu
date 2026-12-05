@@ -17,7 +17,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'vegetarian',
     question: 'Is your homemade tiramisu vegetarian?',
-    answer: 'Yes. The Vella of Tiramisu is a homemade vegetarian tiramisu business.',
+    answer: 'Yes. The Villa of Tiramisu is a homemade vegetarian tiramisu business.',
   },
   {
     id: 'flavours',

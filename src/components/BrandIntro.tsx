@@ -34,7 +34,7 @@ export function BrandIntro() {
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-charcoal">
               <p>
-                The Vella of Tiramisu is a homemade vegetarian tiramisu business with an
+                The Villa of Tiramisu is a homemade vegetarian tiramisu business with an
                 Italian-inspired sensibility. Each flavour on our menu is prepared at home with
                 care, with one simple idea in mind: to turn every bite into a beautiful moment.
               </p>

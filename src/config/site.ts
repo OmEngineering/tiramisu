@@ -9,8 +9,8 @@
  */
 
 export const SITE_CONFIG = {
-  brandName: 'The Vella of Tiramisu',
-  wordmark: 'THE VELLA OF TIRAMISU',
+  brandName: 'The Villa of Tiramisu',
+  wordmark: 'THE VILLA OF TIRAMISU',
   /** Line printed on the logo lockup */
   logoTagline: 'Test of Italy',
   tagline: 'Homemade Vegetarian Tiramisu',
@@ -24,7 +24,7 @@ export const SITE_CONFIG = {
     phoneHref: 'tel:+918469878558',
     whatsappBaseUrl: 'https://wa.me/918469878558',
     generalOrderMessage:
-      'Hello! I would like to order from The Vella of Tiramisu. Please share the availability and ordering details.',
+      'Hello! I would like to order from The Villa of Tiramisu. Please share the availability and ordering details.',
   },
 
   /**
@@ -53,7 +53,7 @@ export const SITE_CONFIG = {
     mapEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3718.9129587573675!2d72.87053857533964!3d21.235299880466403!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04fa33d615b5d%3A0x13e224a83374a500!2sAR%20Mall!5e0!3m2!1sen!2sin!4v1796437652521!5m2!1sen!2sin',
     whatsappMessage:
-      'Hello! I would like to know the location and pickup details for The Vella of Tiramisu.',
+      'Hello! I would like to know the location and pickup details for The Villa of Tiramisu.',
   },
 
   instagram: {
