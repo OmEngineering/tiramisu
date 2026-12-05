@@ -51,7 +51,7 @@ export function buildSchemaGraph(siteUrl: string) {
       contactType: 'customer service',
       availableLanguage: 'English',
     },
-    ...(instagram.isTemporary ? {} : { sameAs: [instagram.url] }),
+    sameAs: [instagram.url],
   };
 
   const menu = {

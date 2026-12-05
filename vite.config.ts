@@ -1,6 +1,5 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { SEO } from './src/config/seo';
 import { build404Html, buildHeadHtml, buildRobotsTxt, buildSitemapXml } from './src/seo/documents';
 
 interface Deployment {
@@ -8,7 +7,6 @@ interface Deployment {
   siteUrl: string;
   /** URL path the site is served from ("/" or "/repo/") — used as Vite's `base` */
   base: string;
-  isPlaceholder: boolean;
 }
 
 /**
@@ -16,13 +14,13 @@ interface Deployment {
  * without hard-coding anything:
  *  1. VITE_SITE_URL  (custom domain, or any explicit URL)
  *  2. GITHUB_REPOSITORY (set automatically in GitHub Actions)
- *  3. otherwise a clearly-flagged placeholder (local builds)
+ *  3. otherwise use the project's live GitHub Pages URL for local builds
  */
 function resolveDeployment(env: Record<string, string>): Deployment {
   const explicit = env.VITE_SITE_URL?.trim();
   if (explicit) {
     const url = new URL(explicit.endsWith('/') ? explicit : `${explicit}/`);
-    return { siteUrl: url.href, base: url.pathname, isPlaceholder: false };
+    return { siteUrl: url.href, base: url.pathname };
   }
 
   const repository = env.GITHUB_REPOSITORY;
@@ -30,15 +28,15 @@ function resolveDeployment(env: Record<string, string>): Deployment {
     const [owner, repo] = repository.toLowerCase().split('/');
     const host = `https://${owner}.github.io/`;
     const siteUrl = repo === `${owner}.github.io` ? host : `${host}${repo}/`;
-    return { siteUrl, base: new URL(siteUrl).pathname, isPlaceholder: false };
+    return { siteUrl, base: new URL(siteUrl).pathname };
   }
 
-  const url = new URL(SEO.placeholderSiteUrl);
-  return { siteUrl: url.href, base: '/', isPlaceholder: true };
+  const url = new URL('https://omengineering.github.io/tiramisu/');
+  return { siteUrl: url.href, base: url.pathname };
 }
 
 /** Injects head tags into index.html and emits sitemap.xml, robots.txt, 404.html. */
-function seoPlugin({ siteUrl, base, isPlaceholder }: Deployment): Plugin {
+function seoPlugin({ siteUrl, base }: Deployment): Plugin {
   const files: Record<string, { type: string; body: () => string }> = {
     'sitemap.xml': { type: 'application/xml', body: () => buildSitemapXml(siteUrl) },
     'robots.txt': { type: 'text/plain', body: () => buildRobotsTxt(siteUrl) },
@@ -66,15 +64,6 @@ function seoPlugin({ siteUrl, base, isPlaceholder }: Deployment): Plugin {
       }
 
       return html.replace('<!--seo-head-->', head);
-    },
-
-    buildStart() {
-      if (isPlaceholder) {
-        this.warn(
-          `No site URL configured — using placeholder ${siteUrl}. ` +
-            'Set VITE_SITE_URL (or build via GitHub Actions) before publishing.',
-        );
-      }
     },
 
     configResolved(config) {

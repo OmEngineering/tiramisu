@@ -5,8 +5,6 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
-  /** true = policy not confirmed yet; the site shows a "Placeholder answer" tag */
-  isPlaceholder?: boolean;
 }
 
 const flavourList = PRODUCTS.map(
@@ -36,23 +34,15 @@ export const FAQ_ITEMS: FaqItem[] = [
       'We are at AR Mall, opposite Panvelpoint, Mota Varachha, Surat, Gujarat 394105. We are open in the evenings from 7:00 PM.',
   },
   {
-    id: 'allergens',
-    question: 'What about allergens?',
-    answer:
-      'Allergen information has not been finalised yet. If you have an allergy or dietary concern, please message us on WhatsApp before ordering.',
-    isPlaceholder: true,
-  },
-  {
     id: 'storage',
     question: 'How should I store my tiramisu?',
-    answer: 'Storage and serving guidance will be confirmed soon. Please ask us when you place your order.',
-    isPlaceholder: true,
+    answer:
+      'Store your tiramisu in the refrigerator, not in the freezer. It has a shelf life of 2 days.',
   },
   {
     id: 'custom-orders',
     question: 'Do you take custom orders?',
     answer:
-      'Please message us on WhatsApp to ask about custom or larger orders. Availability will be confirmed by the business.',
-    isPlaceholder: true,
+      'Yes. Please message us on WhatsApp to discuss custom or larger tiramisu orders.',
   },
 ];

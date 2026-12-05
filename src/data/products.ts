@@ -5,12 +5,7 @@ export interface Product {
   /** Image file name (no extension) — see /image-src and `npm run images` */
   image: string;
   imageAlt: string;
-  /**
-   * DRAFT COPY — the brief did not include product descriptions, so these are
-   * short, neutral drafts based only on the flavour name. Edit freely.
-   */
   description: string;
-  /** PLACEHOLDER ingredient list — replace with the real recipe ingredients. */
   ingredients: string[];
   /** Optional once confirmed, e.g. '150g Jar · Serves 1' */
   servingSize?: string;
@@ -20,10 +15,6 @@ export interface Product {
 
 /** Pixel size of all product photos (keeps layout shift at zero). */
 export const PRODUCT_IMAGE_SIZE = { width: 1152, height: 864 } as const;
-
-/** Shown next to every ingredient list. Set to false once ingredients are confirmed. */
-export const INGREDIENTS_ARE_PLACEHOLDERS = true;
-
 
 export const PRODUCTS: Product[] = [
   {

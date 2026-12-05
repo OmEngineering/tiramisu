@@ -5,7 +5,6 @@
  * Edit this file to update contact details, WhatsApp messages, location and
  * Instagram across the whole website.
  *
- * Temporary content is marked explicitly so it is not presented as confirmed.
  */
 
 export const SITE_CONFIG = {
@@ -34,7 +33,6 @@ export const SITE_CONFIG = {
   fssaiNumber: '',
 
   location: {
-    isTemporary: false,
     setupNote: 'Visit us at AR Mall, opposite Panvelpoint in Mota Varachha, Surat.',
     addressLines: [
       'AR Mall, opposite Panvelpoint',
@@ -57,7 +55,6 @@ export const SITE_CONFIG = {
   },
 
   instagram: {
-    isTemporary: false,
     handle: '@the_villa_of_tiramisu',
     url: 'https://www.instagram.com/the_villa_of_tiramisu/',
   },

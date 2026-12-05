@@ -8,10 +8,6 @@ export interface GalleryItem {
 /** All gallery photos are square. */
 export const GALLERY_IMAGE_SIZE = { width: 1024, height: 1024 } as const;
 
-/**
- * PLACEHOLDER IMAGES — these are stand-in dessert photos for the Instagram
- * section. Replace with real photos of the business's tiramisu.
- */
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gallery-1',

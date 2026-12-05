@@ -18,7 +18,7 @@ export function InstagramGallery() {
         <SectionHeader
           eyebrow="Instagram"
           title="Homemade Tiramisu on Instagram"
-          description="A little look at homemade tiramisu. The photos below are placeholders for now."
+          description="A little look at homemade tiramisu and our signature flavours."
         >
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             <span className="text-sm font-medium text-espresso">{instagram.handle}</span>

@@ -28,7 +28,6 @@ export function FadeInUp({
     </m.div>
   );
 }
-
 export function StaggerContainer({
   children,
   className = '',
@@ -122,19 +121,3 @@ export function SectionHeader({
   );
 }
 
-/** Small tag used to flag temporary / placeholder content. */
-export function PlaceholderBadge({
-  children = 'Temporary',
-  className = '',
-}: {
-  children?: ReactNode;
-  className?: string;
-}) {
-  return (
-    <span
-      className={`inline-flex items-center rounded-sm border border-gold/50 bg-cream px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-gold-deep ${className}`}
-    >
-      {children}
-    </span>
-  );
-}

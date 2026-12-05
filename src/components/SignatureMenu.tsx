@@ -1,15 +1,10 @@
 import { useState } from 'react';
 import { ChevronDown, Leaf, Minus, Plus } from 'lucide-react';
-import {
-  INGREDIENTS_ARE_PLACEHOLDERS,
-  PRODUCTS,
-  PRODUCT_IMAGE_SIZE,
-  Product,
-} from '../data/products';
+import { PRODUCTS, PRODUCT_IMAGE_SIZE, Product } from '../data/products';
 import { SITE_CONFIG, getProductWhatsAppUrl } from '../config/site';
 import { useOrder } from '../context/OrderContext';
 import { Collapsible } from './Collapsible';
-import { PlaceholderBadge, SectionHeader, StaggerContainer, StaggerItem } from './MotionPrimitives';
+import { SectionHeader, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import { ResponsiveImage } from './ResponsiveImage';
 import { SocialIcon } from './SocialIcon';
 
@@ -66,7 +61,6 @@ function ProductCard({ product }: { product: Product }) {
           >
             <span className="flex items-center gap-2">
               Ingredients
-              {INGREDIENTS_ARE_PLACEHOLDERS && <PlaceholderBadge>Placeholder</PlaceholderBadge>}
             </span>
             <ChevronDown
               className={`h-4 w-4 shrink-0 text-gold transition-transform duration-300 ${
@@ -85,11 +79,6 @@ function ProductCard({ product }: { product: Product }) {
                 </li>
               ))}
             </ul>
-            {INGREDIENTS_ARE_PLACEHOLDERS && (
-              <p className="mt-2 text-xs italic text-charcoal/80">
-                Placeholder list — final ingredients to be confirmed.
-              </p>
-            )}
           </Collapsible>
         </div>
 

@@ -31,10 +31,4 @@ export const SEO = {
    */
   googleSiteVerification: '',
 
-  /**
-   * TEMPORARY — only used when no real site URL is configured (e.g. a local
-   * build). Canonical, Open Graph and sitemap URLs will point here, so always
-   * set VITE_SITE_URL (or build via GitHub Actions) before going live.
-   */
-  placeholderSiteUrl: 'https://your-username.github.io/your-repo/',
 } as const;

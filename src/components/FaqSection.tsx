@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/faq';
 import { Collapsible } from './Collapsible';
-import { FadeInUp, PlaceholderBadge, SectionHeader } from './MotionPrimitives';
+import { FadeInUp, SectionHeader } from './MotionPrimitives';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
@@ -13,7 +13,7 @@ export function FaqSection() {
         <SectionHeader
           eyebrow="FAQ"
           title="Homemade Tiramisu FAQs"
-          description="Answers to common questions. Where details are not confirmed yet, the answer is marked as a placeholder."
+          description="Answers to common questions about our homemade tiramisu."
         />
 
         <FadeInUp delay={0.1} className="mt-10 divide-y divide-line border-y border-line sm:mt-12">
@@ -48,9 +48,6 @@ export function FaqSection() {
                 <Collapsible open={isOpen} id={panelId}>
                   <div className="pb-5 pr-12">
                     <p className="text-sm leading-relaxed text-charcoal sm:text-base">{item.answer}</p>
-                    {item.isPlaceholder && (
-                      <PlaceholderBadge className="mt-3">Placeholder answer</PlaceholderBadge>
-                    )}
                   </div>
                 </Collapsible>
               </div>
