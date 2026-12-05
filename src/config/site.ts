@@ -20,9 +20,9 @@ export const SITE_CONFIG = {
 
   /** CONFIRMED contact details */
   contact: {
-    phoneDisplay: '+91 8469878558',
-    phoneHref: 'tel:+918469878558',
-    whatsappBaseUrl: 'https://wa.me/918469878558',
+    phoneDisplay: '+91 7600426330',
+    phoneHref: 'tel:+917600426330',
+    whatsappBaseUrl: 'https://wa.me/917600426330',
     generalOrderMessage:
       'Hello! I would like to order from The Villa of Tiramisu. Please share the availability and ordering details.',
   },
