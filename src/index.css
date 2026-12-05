@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FFFFFF;
+    color: #2A1F1C;
+    font-family: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+    /* Prevent iOS from inflating text in landscape */
+    -webkit-text-size-adjust: 100%;
+    /* Reserve scrollbar space on desktop so modal/drawer scroll-lock never shifts layout */
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond Variable', Georgia, serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B89B6E;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* CSS-only entrance for hero text (runs before JS loads; off for reduced motion) */
+  .hero-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-rise {
+      animation: none;
+    }
+  }
+}
